@@ -49,6 +49,10 @@ type Figure = {
   plain?: boolean;
   note?: string;
   chosen?: boolean;
+  // `cover` fills the slot's full width and crops the picture top and bottom, keeping its middle.
+  cover?: boolean;
+  // `whole` is the whole picture to open when the figure is expanded, when the slide shows a crop of it.
+  whole?: string;
   // A crop with no frame of its own gets rounded corners, so it sits on the card as a piece.
   rounded?: boolean;
   // A `matte` is the colour of the screenshot's own page: the card takes it and drops its padding, so the
@@ -412,113 +416,156 @@ const CARDS: Card[] = [
     openable: true,
     about: {
       name: "GitHub integration.",
-      intro: "Bringing GitHub into Flexile, so nobody has to check pull requests by hand.",
+      intro: "Admins used to open every pull request before paying. Now they only look at the few that need it.",
       kind: "Flexile",
-      meta: [],
+      meta: ["Product Designer", "The only designer in a team of 14", "Shipped January 2026"],
     },
     story: [
       {
         figures: [
           {
             image: "/assets/flexile/hero-3.png",
-            caption: "An invoice, as an admin reviews it.",
+            whole: "/assets/flexile/hero-3-whole.png",
+            caption: "",
             bleed: true,
           },
         ],
       },
       {
-        heading: "What used to be done by hand",
-        body: ["Once the company and the contractor connect GitHub, Flexile checks on its own:"],
-        points: [
-          ["Who owns the pull request,", "and whether it's merged."],
-          ["The amount,", "from the bounty label on GitHub."],
-          ["Whether it was already paid,", "so nothing gets paid twice."],
-        ],
-      },
-      {
-        heading: "Connecting both sides",
+        heading: "Context",
         body: [
-          "The company connects it once, in Integrations, to verify pull requests and bounty claims. Contractors don't need to go looking for it: the moment they paste a pull request from Antiwork, the invoice tells them they can connect GitHub.",
+          "Gumroad pays open-source contributors a bounty for each merged pull request, through Flexile. But Flexile knew nothing about GitHub, so admins checked every invoice by hand.",
         ],
       },
       {
+        // From Gumroad's 2026 annual meeting (27:09), a spoken estimate, so it's a range.
+        figures: [
+          { stat: { big: "100+", label: "Contributors", note: "From all over the world." }, caption: "" },
+          { stat: { big: "$150–200K", label: "In bounties", note: "Paid through Flexile." }, caption: "" },
+          { stat: { big: "100–170", label: "Pull requests a month", note: "Merged in the Gumroad repo." }, caption: "" },
+        ],
+      },
+      {
+        // The same invoice as the hero, as it looked before the integration: each pull request typed as text.
         figures: [
           {
-            image: "/assets/flexile/company-integrations-5.png",
-            caption: "The company connects it in Integrations.",
+            image: "/assets/flexile/invoice-before.png",
+            whole: "/assets/flexile/invoice-before-whole.png",
+            caption: "Before: a pull request was just a line of text.",
             bleed: true,
           },
-          {
-            image: "/assets/flexile/contractor-github-alert-5.png",
-            caption: "Contractors find out when they paste a pull request.",
-            bleed: true,
-          },
+        ],
+      },
+      {
+        heading: "Goal",
+        body: ["Cut the manual checks, without paying the wrong person or paying twice."],
+      },
+      {
+        // What "right" means, as tiles like Tipping's constraints: one word each, read at a glance.
+        figures: [
+          { stat: { big: "Who", label: "Right person", note: "They wrote it, and it's merged." }, caption: "" },
+          { stat: { big: "$", label: "Right amount", note: "It matches the bounty on GitHub." }, caption: "" },
+          { stat: { big: "1×", label: "Paid once", note: "Never on two invoices." }, caption: "" },
         ],
       },
       {
         heading: "Writing the invoice",
         body: [
-          "A contractor pastes a pull request link, and the line turns into the repo, the title and the bounty. While the pull request loads, the line says so, and if GitHub doesn't answer, there's a retry.",
+          "Flexile now does these checks on its own. A contributor pastes a pull request link, and the line turns into the repo, the title and the bounty.",
         ],
       },
       {
         figures: [
           {
             image: "/assets/githubintegration.mp4",
-            caption: "Writing an invoice, as a contributor.",
+            caption: "",
+            bleed: true,
+          },
+        ],
+      },
+      {
+        heading: "Connecting GitHub",
+        body: [
+          "Contributors don't go looking for the setting: the moment they paste a pull request, the invoice asks them to connect GitHub.",
+        ],
+      },
+      {
+        figures: [
+          {
+            image: "/assets/flexile/contractor-github-alert-closeup.png",
+            whole: "/assets/flexile/contractor-github-alert-closeup-whole.png",
+            caption: "",
             bleed: true,
           },
         ],
       },
       {
         heading: "Reviewing the invoice",
-        body: ["Every pull request had a label. Now only the ones that need a look get a dot:"],
-        points: [
-          ["Already paid", "on another invoice."],
-          ["Not by the person invoicing.", ""],
-          ["The amount doesn't match", "the bounty label."],
+        body: [
+          "On real invoices, almost every label said “Verified”, so the problems got lost. Now only the lines that need a look get a dot.",
         ],
       },
       {
         figures: [
           {
-            image: "/assets/flexile/invoice-labels-3.png",
-            caption: "Before: a label on every pull request.",
+            image: "/assets/flexile/invoice-labels-wide.png",
+            whole: "/assets/flexile/invoice-labels-whole.png",
+            caption: "A label on every line.",
             bleed: true,
           },
           {
-            image: "/assets/flexile/invoice-dots-3.png",
-            caption: "After: a dot only where it's needed.",
+            image: "/assets/flexile/invoice-dots-wide.png",
+            whole: "/assets/flexile/invoice-dots-whole.png",
+            caption: "A dot only where it's needed.",
             bleed: true,
+            chosen: true,
           },
         ],
+        stack: true,
       },
       {
         heading: "The card behind the dot",
         body: [
-          "The card holds everything about the pull request: title, author, status and whether it was already paid. On hover it waits a moment before opening, so it doesn't keep popping up as your cursor crosses the invoice. On mobile there's no hover, so a long press opens it.",
+          "Everything about the pull request, one hover away. It warns, but never blocks: the admin decides.",
         ],
       },
       {
         figures: [
           {
             image: "/assets/flexile/cards-7.png",
+            whole: "/assets/flexile/cards-7-whole.png",
             caption: "The card in four states.",
             bleed: true,
           },
         ],
       },
       {
-        heading: "“A game changer”",
+        // Ershad at Gumroad's 2026 annual meeting (50:59), trimmed from the auto-captions.
+        heading: "Results and feedback",
+        quote:
+          "“Previously I had to open every invoice and go to the pull request. Now I just click the button and approve invoices much faster.”",
         body: [
-          "Admins no longer check every pull request by hand, only the ones with a dot. The admins, the CEO and part of the team, told us in Slack it was a game changer. Contributors shared theirs in our Telegram group.",
+          "Ershad, then Gumroad's CEO, at the 2026 annual meeting.",
+        ],
+      },
+      {
+        figures: [
+          {
+            tweet: "https://twitter.com/gumroad/status/2021356945542918313",
+            caption: "",
+          },
         ],
       },
       {
         heading: "Looking back",
-        points: [
-          ["Show it when it's needed.", "Contractors find GitHub the moment they paste a pull request."],
-          ["Less is more.", "A dot only where admins need to look, not a label on everything."],
+        body: ["Two things I'd keep, and one I'd add."],
+      },
+      {
+        // What I'd bring next time, as tiles like Tipping's.
+        figures: [
+          { stat: { big: "01", label: "Real data, early", note: "That's how I caught the labels." }, caption: "" },
+          { stat: { big: "02", label: "Less is more", note: "A dot only where admins need to look." }, caption: "" },
+          { stat: { big: "03", label: "Measure from day one", note: "Time per invoice and problems flagged." }, caption: "" },
         ],
       },
     ],
@@ -707,9 +754,68 @@ function TweetEmbed({ url }: { url: string }) {
 // A video in a story waits on its first frame until it's played, so it starts when the talk gets to
 // it. Its button plays or pauses it; clicking the video does too, or opens it large when it can `expand`.
 // It loops, muted.
+// A picture that sits narrower than its slot is centred in it, while the caption under it sits at the slot's
+// left edge. This tells the figure where the picture starts, so the caption can line up under it.
+function AnchoredImg(props: React.ComponentProps<typeof motion.img>) {
+  const ref = useRef<HTMLImageElement>(null);
+  useEffect(() => {
+    const img = ref.current;
+    const figure = img?.closest("figure");
+    if (!img || !figure) return;
+    const measure = () => {
+      if (!img.complete) return;
+      const left =
+        img.offsetParent === figure.offsetParent
+          ? img.offsetLeft - figure.offsetLeft
+          : img.getBoundingClientRect().left - figure.getBoundingClientRect().left;
+      figure.style.setProperty("--media-left", `${left}px`);
+    };
+    measure();
+    img.addEventListener("load", measure);
+    const ro = new ResizeObserver(measure);
+    ro.observe(img);
+    ro.observe(figure);
+    return () => {
+      img.removeEventListener("load", measure);
+      ro.disconnect();
+    };
+  }, []);
+  return <motion.img ref={ref} {...props} />;
+}
+
 function StoryVideo({ src, className, expand }: { src: string; className: string; expand?: () => void }) {
   const ref = useRef<HTMLVideoElement>(null);
   const [playing, setPlaying] = useState(false);
+  // The video is contained, so the picture can be smaller than its element. `box` is where the picture
+  // actually shows, so the button sits in its corner instead of out in the letterbox.
+  const [box, setBox] = useState<{ left: number; top: number; width: number; height: number } | null>(null);
+  const measure = useCallback(() => {
+    const v = ref.current;
+    if (!v || !v.videoWidth || !v.videoHeight) return;
+    const scale = Math.min(v.clientWidth / v.videoWidth, v.clientHeight / v.videoHeight);
+    const width = v.videoWidth * scale;
+    const height = v.videoHeight * scale;
+    // The caption sits outside, in the figure: tell it where the picture starts and how much empty
+    // space is under it, so it lines up under the picture rather than under the empty box.
+    const figure = v.closest("figure");
+    if (figure) {
+      figure.style.setProperty("--media-left", `${v.offsetLeft + (v.clientWidth - width) / 2}px`);
+      figure.style.setProperty("--media-gap", `${(v.clientHeight - height) / 2}px`);
+    }
+    setBox({
+      left: v.offsetLeft + (v.clientWidth - width) / 2,
+      top: v.offsetTop + (v.clientHeight - height) / 2,
+      width,
+      height,
+    });
+  }, []);
+  useEffect(() => {
+    const v = ref.current;
+    if (!v) return;
+    const ro = new ResizeObserver(measure);
+    ro.observe(v);
+    return () => ro.disconnect();
+  }, [measure]);
   const toggle = () => {
     const v = ref.current;
     if (!v) return;
@@ -732,13 +838,22 @@ function StoryVideo({ src, className, expand }: { src: string; className: string
         }}
         onPlay={() => setPlaying(true)}
         onPause={() => setPlaying(false)}
+        onLoadedMetadata={measure}
         className={`cursor-pointer ${className}`}
       />
       <button
         type="button"
         aria-label={playing ? "Pause video" : "Play video"}
         onClick={toggle}
-        className="absolute bottom-5 right-5 flex h-10 w-10 items-center justify-center rounded-full bg-white/90 text-ink shadow-[0_2px_8px_rgba(0,0,0,0.12)] backdrop-blur transition-colors duration-200 hover:bg-white"
+        style={
+          box
+            ? {
+                left: box.left + box.width - 40 - 24,
+                top: box.top + box.height - 40 - 24,
+              }
+            : { visibility: "hidden" }
+        }
+        className="absolute flex h-10 w-10 items-center justify-center rounded-full bg-white/90 text-ink shadow-[0_2px_8px_rgba(0,0,0,0.12)] backdrop-blur transition-colors duration-200 hover:bg-white"
       >
         {playing ? (
           <svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor" aria-hidden>
@@ -894,10 +1009,10 @@ export default function AmazonDeck() {
   const current = slides[Math.min(slideAt, slides.length - 1)];
   // Zoomed in, ←/→ step through the page's images in the order they appear, each with its caption.
   const zoomables = useMemo(() => {
-    const all: { src: string; name?: string; note?: string }[] = [
+    const all: { src: string; name?: string; note?: string; whole?: string }[] = [
       ...(sections ?? []).flatMap((sec) => sec.tiles.flatMap((t) => t.images.map((src) => ({ src, ...t })))),
       ...(story ?? []).flatMap((b) =>
-        "figures" in b ? b.figures.flatMap((f) => (f.image ? [{ src: f.image, note: f.caption }] : [])) : [],
+        "figures" in b ? b.figures.flatMap((f) => (f.image ? [{ src: f.image, note: f.caption, whole: f.whole }] : [])) : [],
       ),
     ];
     return all.filter((z, i) => all.findIndex((o) => o.src === z.src) === i);
@@ -1486,7 +1601,7 @@ export default function AmazonDeck() {
                                 >
                                   <div
                                     style={f.matte ? { background: f.matte } : undefined}
-                                    className={`flex min-h-0 items-center justify-center ${f.tweet ? "overflow-y-auto" : "overflow-hidden"} ${f.bleed ? "" : f.plain ? "flex-1" : f.matte ? "flex-1 rounded-[32px]" : lone && f.table ? "self-center rounded-[32px] bg-bg px-12 py-10" : `flex-1 rounded-[32px] bg-bg ${current.figures!.length > 2 ? "p-6" : "p-10"}`} ${f.chosen && !f.bleed && !f.plain ? "ring-2 ring-emerald-500" : ""}`}
+                                    className={`flex min-h-0 items-center justify-center ${f.tweet ? "overflow-y-auto" : "overflow-hidden"} ${f.cover ? "flex-1" : f.bleed ? "" : f.plain ? "flex-1" : f.matte ? "flex-1 rounded-[32px]" : lone && f.table ? "self-center rounded-[32px] bg-bg px-12 py-10" : `flex-1 rounded-[32px] bg-bg ${current.figures!.length > 2 ? "p-6" : "p-10"}`} ${f.chosen && !f.bleed && !f.plain ? "ring-2 ring-emerald-500" : ""}`}
                                   >
                                     {f.table ? (
                                       <table
@@ -1532,7 +1647,7 @@ export default function AmazonDeck() {
                                         className={`max-h-full max-w-full object-contain ${f.bleed ? "rounded-[32px]" : ""}`}
                                       />
                                     ) : (
-                                      <motion.img
+                                      <AnchoredImg
                                         layoutId={`zoom:${f.image}`}
                                         transition={zoomMotion}
                                         src={f.image}
@@ -1540,13 +1655,24 @@ export default function AmazonDeck() {
                                         draggable={false}
                                         onClick={() => f.image && openZoom(f.image)}
                                         // With no card to ring, the chosen image wears the ring itself.
-                                        className={`max-h-full min-h-0 max-w-full cursor-pointer object-contain ${f.bleed ? "rounded-[32px]" : f.rounded || (f.plain && f.chosen) ? "rounded-2xl" : ""} ${f.chosen && (f.bleed || f.plain) ? "ring-2 ring-emerald-500" : ""}`}
+                                        className={`min-h-0 cursor-pointer ${f.cover ? "h-full w-full object-cover" : "max-h-full max-w-full object-contain"} ${f.bleed ? "rounded-[32px]" : f.rounded || (f.plain && f.chosen) ? "rounded-2xl" : ""} ${f.chosen && (f.bleed || f.plain) ? "outline outline-2 -outline-offset-2 outline-emerald-500" : ""}`}
                                       />
                                     )}
                                   </div>
                                   {f.caption && (
                                     // The winner's caption turns green with a tick, matching its ring.
                                     <figcaption
+                                      // A video or a card-less picture sets where it starts; the caption lines up under it.
+                                      style={
+                                        f.image?.endsWith(".mp4")
+                                          ? {
+                                              paddingLeft: "var(--media-left, 0px)",
+                                              marginTop: "calc(-1 * var(--media-gap, 0px))",
+                                            }
+                                          : f.image && (f.bleed || f.plain)
+                                            ? { paddingLeft: "var(--media-left, 0px)" }
+                                            : undefined
+                                      }
                                       className={`flex items-center gap-2 text-base ${f.chosen ? "text-emerald-600" : "text-faint"}`}
                                     >
                                       {f.chosen && (
@@ -1772,7 +1898,7 @@ export default function AmazonDeck() {
                 initial={zoomMoved ? { opacity: 0 } : false}
                 animate={{ opacity: 1 }}
                 transition={zoomMoved ? { duration: reduce ? 0 : 0.2 } : zoomMotion}
-                src={zoom}
+                src={zoomed?.whole ?? zoom}
                 alt=""
                 draggable={false}
                 onClick={() => setZoom(null)}
