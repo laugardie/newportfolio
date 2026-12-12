@@ -1558,7 +1558,7 @@ export default function AmazonDeck() {
                       >
                         <h2 className="text-base font-semibold text-ink">{current.passage.heading}</h2>
                         {current.passage.quote && (
-                          <p className="text-2xl leading-snug text-ink [text-wrap:balance]">{current.passage.quote}</p>
+                          <p className="text-base leading-relaxed text-ink">{current.passage.quote}</p>
                         )}
                         {current.passage.body?.map((para) => (
                           <p key={para} className="text-base leading-relaxed text-body">
