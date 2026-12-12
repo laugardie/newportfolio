@@ -240,7 +240,7 @@ const CARDS: Card[] = [
     about: {
       name: "Tipping.",
       intro:
-        "It added 4.5% to GMV in the first days, but creators didn't like it. Here's what we changed, and what I learned.",
+        "It added 4.5% to GMV in the first days, but creators didn't like how hard it pushed their buyers. Here's what we changed, and what I learned.",
       kind: "Gumroad",
       meta: ["Product Designer", "Designed end to end, working with the CEO"],
     },
@@ -257,10 +257,25 @@ const CARDS: Card[] = [
         ],
       },
       {
-        heading: "Context and goal",
+        heading: "Context",
+        body: [
+          "At Gumroad, creators sell digital products directly to their audiences: courses, templates, ebooks and so on.",
+        ],
+      },
+      {
+        // Gumroad's annual report to the SEC (Form C-AR, May 2024, three months before tipping):
+        // "around 20,000 creators who sell their work with us every month", "Gumroad Discover ... drives around 4% of our GMV",
+        // and "a flat percentage of each sale" (10% since February 2023).
+        figures: [
+          { stat: { big: "20,000", label: "Creators selling each month", note: "Active sellers, not sign-ups." }, caption: "" },
+          { stat: { big: "96%", label: "Of sales", note: "From the creator's own fans." }, caption: "" },
+          { stat: { big: "10%", label: "Gumroad's fee", note: "On every sale." }, caption: "" },
+        ],
+      },
+      {
+        heading: "Goal",
         points: [
-          ["Goal:", "grow GMV by 1–15%."],
-          ["Asked creators first.", ""],
+          ["Grow GMV by 1–15%.", ""],
         ],
       },
       {
@@ -346,10 +361,10 @@ const CARDS: Card[] = [
       {
         heading: "Results and feedback",
         body: [
-          "We launched on August 10, 2024. GMV rose about 4.5%, inside our 1–15% goal. But support tickets rose from buyers who didn't want to tip:",
+          "We launched on August 10, 2024. In the first days, we tried two defaults at checkout: 20% preselected, and no tip preselected. But the feedback told a different story:",
         ],
         points: [
-          ["Pressured.", "Buyers felt pushed to tip, and creators didn't want them to be."],
+          ["Pressured.", "Creators thought we were pressuring their customers."],
           ["Missed.", "Buyers didn't notice they were tipping."],
           ["Unclear.", "Buyers didn't know how much they were tipping."],
         ],
@@ -434,7 +449,7 @@ const CARDS: Card[] = [
       {
         heading: "Context",
         body: [
-          "Gumroad pays open-source contributors a bounty for each merged pull request, through Flexile. But Flexile knew nothing about GitHub, so admins checked every invoice by hand.",
+          "Gumroad's code is open source. Contributors from all over the world pick up an issue, and get a bounty when their pull request is merged. They're paid through Flexile.",
         ],
       },
       {
@@ -446,12 +461,18 @@ const CARDS: Card[] = [
         ],
       },
       {
+        heading: "The problem",
+        body: [
+          "Flexile knew nothing about GitHub. A pull request was just a line of text, so admins opened every one to check it before paying.",
+        ],
+      },
+      {
         // The same invoice as the hero, as it looked before the integration: each pull request typed as text.
         figures: [
           {
             image: "/assets/flexile/invoice-before.png",
             whole: "/assets/flexile/invoice-before-whole.png",
-            caption: "Before: a pull request was just a line of text.",
+            caption: "",
             bleed: true,
           },
         ],
@@ -1548,7 +1569,13 @@ export default function AmazonDeck() {
                           <ul className="flex list-disc flex-col gap-2 pl-5 text-base leading-relaxed text-body">
                             {current.passage.points.map(([lead, text]) => (
                               <li key={lead}>
-                                <span className="font-semibold text-ink">{lead}</span> {text}
+                                {text ? (
+                                  <>
+                                    <span className="font-semibold text-ink">{lead}</span> {text}
+                                  </>
+                                ) : (
+                                  lead
+                                )}
                               </li>
                             ))}
                           </ul>
