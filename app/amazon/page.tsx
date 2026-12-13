@@ -68,6 +68,8 @@ type Passage = {
   quote?: string;
   body?: string[];
   points?: [string, string][];
+  // `link` opens the work itself in a new tab, like a Figma file to show live if asked.
+  link?: { label: string; href: string };
 };
 // `stack` sets the figures one above the other instead of side by side.
 type Block = Passage | { figures: Figure[]; stack?: boolean };
@@ -443,6 +445,114 @@ const CARDS: Card[] = [
     ],
   },
   {
+    title: "Gumroad design system",
+    body: "Getting design and code to speak the same language.",
+    image: "/assets/gumroad-ds/card-pink.jpg",
+    openable: true,
+    about: {
+      name: "Design system.",
+      intro: "Design and code had drifted apart, and Gumroad was about to open its code. With a designer and an engineer, I got the system ready to be shared.",
+      kind: "Gumroad",
+      meta: ["Product Designer", "Published August 2024"],
+    },
+    // Shaped like Jason's write-up (jchang.cc/projects/gumroad-design-system): the problem, the two
+    // designer/developer goals, each person's own area, then building in public. Mine is components, names and code.
+    story: [
+      {
+        // Comment counts from the audit table in Notion (at least 133 across the pieces shown).
+        heading: "The problem",
+        body: [
+          "Figma and Storybook had drifted apart, so every handoff became a question.",
+          "And the code was about to go open source, so people outside the team would build with it, without our context.",
+        ],
+      },
+      {
+        // The three problems, as my portfolio write-up, Jason's post and Sahil's letter describe them.
+        figures: [
+          { stat: { big: "2", label: "Sources of truth", note: "Developers guessed, and QA caught it." }, caption: "" },
+          { stat: { big: "½", label: "Half a language", note: "Every handoff needed a conversation." }, caption: "" },
+          { stat: { big: "Drift", label: "Inconsistencies", note: "The same component looked different from screen to screen." }, caption: "" },
+        ],
+      },
+      {
+        heading: "Goal",
+        points: [
+          ["A better designer and developer experience.", ""],
+          ["Components nobody has to rebuild.", "Flexible enough for real screens."],
+          ["One language.", "Names that make sense to designers and developers alike."],
+        ],
+      },
+      {
+        // From the Notion audit: 26 rows; mine 16 done + 2 in review, 2 shared (colours, typography), 6 the other designer's.
+        // My 10 design-system PRs, July–September 2024, in the old anti-work/gumroad repo (local: ~/projects/antiwork/old/gumroad-old):
+        // #28365 promo sticker, #28397 button names, #28425 alert font sizes, #28457 tooltip alignment, #28483 pill x-icon,
+        // #28485 pill names, #28741 placeholder styles, and the rich text toolbar: #28719, #28812, #28865.
+        // My part: 16 pieces done, 2 shared on colours and typography, 2 in review. Threads, naming
+        // discussions and PRs #28397, #28425, #28483, #28485 are behind each row.
+        heading: "The audit",
+        body: ["I audited 20 of its 26 pieces, Figma against code, and shipped 10 pull requests to bring the code in line."],
+      },
+      {
+        figures: [
+          {
+            image: "/assets/gumroad-ds/notion-audit-names.png",
+            caption: "",
+          },
+        ],
+      },
+      {
+        stack: true,
+        figures: [
+          {
+            image: "/assets/gumroad-ds/pr-button-names.png",
+            whole: "/assets/gumroad-ds/pr-button-names-whole.png",
+            caption: "Button colours in Storybook, before and after my pull request.",
+          },
+          {
+            image: "/assets/gumroad-ds/doc-buttons.png",
+            whole: "/assets/gumroad-ds/doc-buttons-whole.png",
+            caption: "Its page in Figma.",
+          },
+        ],
+      },
+      {
+        // Figma Community "used by", December 2026. antiwork/gumroad open source since April 2025;
+        // CONTRIBUTING.md lists 31 shared UI components. External PRs built from my checkout specs: #2458, #2301.
+        heading: "Open to everyone",
+        link: { label: "Open in Figma", href: "https://www.figma.com/community/file/1405573618937136138" },
+        body: ["In August 2024, we published it on the Figma Community, for anyone to use."],
+      },
+      {
+        // The CEO's announcement, August 14, 2024: 237K views, 949 bookmarks.
+        figures: [{ tweet: "https://twitter.com/shl/status/1823746825783763439", caption: "" }],
+      },
+      {
+        heading: "What designers said",
+      },
+      {
+        // Patrick Stewart, launch day, August 14, 2024. Tushti Sachdeva, September 16, 2024: 38.4K views.
+        figures: [
+          { tweet: "https://twitter.com/patdoatrick/status/1823753730585411818", caption: "" },
+          { tweet: "https://twitter.com/tushtisachdeva/status/1835678886891278377", caption: "" },
+        ],
+      },
+      {
+        heading: "Impact",
+      },
+      {
+        figures: [
+          { stat: { big: "3.6k", label: "Designers using it", note: "On the Figma Community." }, caption: "" },
+          { stat: { big: "31", label: "Shared components", note: "Contributors must use them, not rebuild them." }, caption: "" },
+          { stat: { big: "Figma → PR", label: "My checkout specs", note: "Built by external contributors." }, caption: "" },
+        ],
+      },
+      {
+        heading: "Looking back",
+        body: ["We set out to save development time, but never measured it. Next time, I'd track QA time on UI pull requests from the start."],
+      },
+    ],
+  },
+  {
     title: "Q&A",
     body: "Thank you! Happy to answer any questions.",
     image: "/assets/resend-qa-2.png",
@@ -491,9 +601,9 @@ function slidesOf(card: Card): Slide[] {
 const EASE = [0.215, 0.61, 0.355, 1] as const;
 
 // Where a card sits relative to the active one: 0 is centre, ±1 beside it, ±2 at the edges, the rest hidden.
+// The deck reads in order and doesn't wrap: before the first card the left is empty, after the last the right.
 function offsetOf(i: number, active: number) {
-  const half = Math.floor(CARDS.length / 2);
-  return ((i - active + half + CARDS.length) % CARDS.length) - half;
+  return i - active;
 }
 
 // The card's side, matching h/w-[min(24rem,60vw)].
@@ -845,6 +955,8 @@ export default function AmazonDeck() {
   const story = CARDS[active].story;
   const slides = useMemo(() => slidesOf(CARDS[active]), [active]);
   const current = slides[Math.min(slideAt, slides.length - 1)];
+  // A passage that is only a heading keeps just the title's width beside the work, so the work gets the rest.
+  const bare = !!current.passage && !current.passage.body && !current.passage.points && !current.passage.quote && !current.passage.link;
   // Zoomed in, ←/→ step through the page's images in the order they appear, each with its caption.
   const zoomables = useMemo(() => {
     const all: { src: string; name?: string; note?: string; whole?: string }[] = [
@@ -983,7 +1095,7 @@ export default function AmazonDeck() {
     return () => window.removeEventListener("resize", onResize);
   }, []);
 
-  const step = useCallback((delta: number) => setActive((a) => (a + delta + CARDS.length) % CARDS.length), []);
+  const step = useCallback((delta: number) => setActive((a) => Math.min(CARDS.length - 1, Math.max(0, a + delta))), []);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -1171,13 +1283,13 @@ export default function AmazonDeck() {
                   style={{ pointerEvents: entered ? "none" : "auto" }}
                   className="flex items-center gap-5"
                 >
-                  <RoundButton label="Previous" onClick={() => step(-1)}>
+                  <RoundButton label="Previous" onClick={() => step(-1)} disabled={active === 0}>
                     <span aria-hidden>←</span>
                   </RoundButton>
                   <RoundButton label="Open" onClick={enter} disabled={!canEnter}>
                     <span aria-hidden className="h-2.5 w-2.5 rounded-full bg-ink" />
                   </RoundButton>
-                  <RoundButton label="Next" onClick={() => step(1)}>
+                  <RoundButton label="Next" onClick={() => step(1)} disabled={active === CARDS.length - 1}>
                     <span aria-hidden>→</span>
                   </RoundButton>
                 </motion.div>
@@ -1371,7 +1483,7 @@ export default function AmazonDeck() {
                     {current.passage && (
                       // Beside the work the text keeps a narrow column; on its own it sits in the middle.
                       <div
-                        className={`flex flex-col gap-4 ${current.figures || current.tile ? "w-[min(26rem,32%)] shrink-0" : "max-w-md"}`}
+                        className={`flex flex-col gap-4 ${current.figures || current.tile ? (bare ? "shrink-0" : "w-[min(26rem,32%)] shrink-0") : "max-w-md"}`}
                       >
                         <h2 className="text-base font-semibold text-ink">{current.passage.heading}</h2>
                         {current.passage.quote && (
@@ -1396,6 +1508,19 @@ export default function AmazonDeck() {
                               </li>
                             ))}
                           </ul>
+                        )}
+                        {current.passage.link && (
+                          <a
+                            href={current.passage.link.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="group flex w-fit items-center gap-1 text-base text-ink"
+                          >
+                            <span className="underline decoration-divider underline-offset-4 transition-colors duration-200 group-hover:decoration-ink">
+                              {current.passage.link.label}
+                            </span>
+                            <span aria-hidden>↗</span>
+                          </a>
                         )}
                       </div>
                     )}
