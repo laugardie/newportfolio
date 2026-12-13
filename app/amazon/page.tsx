@@ -85,154 +85,6 @@ type Card = {
 
 const CARDS: Card[] = [
   {
-    title: "From teaching to design",
-    body: "Before getting into design, I was actually a primary school teacher for four years.",
-    image: "/assets/resend-liferay.jpg",
-  },
-  {
-    title: "Lexicon",
-    body: "My first job as a designer was at Liferay, where I worked on Lexicon, their design system.",
-    image: "/assets/resend-lexicon.jpg",
-    about: {
-      name: "Icons and Components.",
-      intro: "Designing, refining, and documenting the building blocks of a design system.",
-      kind: "Liferay / Lexicon",
-      meta: ["Design System Designer", "Oct 2019 – Jun 2020"],
-      link: {
-        label: "View documentation",
-        href: "https://design.liferay.com/lexicon/core-components/buttons/action-buttons/",
-      },
-    },
-    // Three columns: wide tiles take two, alternating sides so the rows don't stack the same way.
-    sections: [
-      {
-        tiles: [
-          {
-            name: "Text editor toolbar",
-            note: "Formatting controls for Liferay’s rich text editor.",
-            images: ["/assets/lexicon/toolbar.png"],
-            wide: true,
-          },
-          {
-            name: "Labels",
-            note: "Status labels in every semantic colour.",
-            images: ["/assets/lexicon/labels.png"],
-          },
-          {
-            name: "Menus",
-            note: "Menu items with icons and shortcuts.",
-            images: ["/assets/lexicon/menu.png"],
-          },
-          {
-            name: "Dual Listbox",
-            note: "Moving items between two lists.",
-            images: ["/assets/lexicon/dual-listbox.png"],
-            wide: true,
-          },
-          {
-            name: "Modals",
-            note: "Dialogs with a clear primary action.",
-            images: ["/assets/lexicon/modal.png"],
-            wide: true,
-          },
-          {
-            name: "Toasts",
-            note: "Confirming an action and offering the next.",
-            images: ["/assets/lexicon/toast.png"],
-          },
-          {
-            name: "Action buttons",
-            note: "Colour-coded buttons for each kind of action.",
-            images: ["/assets/lexicon/action-buttons.png"],
-          },
-          {
-            name: "Icon buttons",
-            note: "Borderless buttons and their states.",
-            images: ["/assets/lexicon/icon-buttons.png"],
-          },
-          {
-            name: "Keys",
-            note: "Keyboard keys, light and dark.",
-            images: ["/assets/lexicon/keys.png"],
-          },
-          {
-            name: "Shortcuts",
-            note: "Tooltips that teach the keyboard.",
-            images: ["/assets/lexicon/shortcut.png"],
-          },
-          {
-            name: "Icons",
-            note: "Part of the icon set.",
-            images: ["/assets/lexicon/icons.png"],
-            wide: true,
-          },
-        ],
-      },
-    ],
-  },
-  {
-    title: "Beezy",
-    body: "Shipping features, and helping with their design system.",
-    image: "/assets/resend-beezy.jpg",
-    about: { kind: "Beezy", meta: ["Product Designer", "Jun 2020 – Aug 2021"] },
-    sections: [
-      {
-        heading: "Theater mode",
-        body: "A way to view and discuss any file without leaving the page.",
-        tiles: [
-          {
-            name: "Modal and comments",
-            note: "The file on the left, the conversation on the right.",
-            images: ["/assets/beezy/theater-mode-2.png"],
-            full: true,
-          },
-          {
-            name: "Attachments",
-            note: "Every file in the post, one click apart.",
-            images: ["/assets/beezy/attachments.png"],
-          },
-          {
-            name: "Articles",
-            note: "Long reads, at a comfortable width.",
-            images: ["/assets/beezy/articles.png"],
-          },
-          {
-            name: "Comments",
-            note: "Empty, someone writing, and reactions.",
-            images: ["/assets/beezy/comments-2.png"],
-          },
-        ],
-      },
-      {
-        heading: "Design system",
-        tiles: [
-          {
-            name: "Article editor",
-            note: "Writing, with the formatting toolbar.",
-            images: ["/assets/beezy/editor-article.jpg"],
-            full: true,
-          },
-          {
-            name: "Galleries",
-            note: "Images with captions.",
-            images: ["/assets/beezy/editor-gallery.jpg"],
-          },
-          {
-            name: "Insert menu",
-            note: "Adding a new block in the editor.",
-            images: ["/assets/beezy/insert-menu.png"],
-            bottom: true,
-          },
-          {
-            name: "Image block toolbars",
-            note: "Layout, caption, replace and delete.",
-            images: ["/assets/beezy/image-block.png"],
-          },
-        ],
-      },
-    ],
-  },
-  {
     title: "Gumroad",
     body: "Designing the tools creators use to sell their work online.",
     image: "/assets/resend-gumroad.jpg",
@@ -288,13 +140,12 @@ const CARDS: Card[] = [
       },
       {
         heading: "Constraints",
-        body: ["I designed it end to end, within three constraints."],
+        body: ["I designed it end to end, within two constraints."],
       },
       {
         // The poll went out on August 7, 2024 and tipping shipped on the 10th.
         figures: [
           { stat: { big: "3 days", label: "Speed", note: "From poll to launch." }, caption: "" },
-          { stat: { big: "0", label: "No extra step", note: "Inside the existing checkout." }, caption: "" },
           {
             stat: { big: "1 → many", label: "Several creators", note: "One tip, one cart, many creators." },
             caption: "",
@@ -361,7 +212,7 @@ const CARDS: Card[] = [
       {
         heading: "Results and feedback",
         body: [
-          "We launched on August 10, 2024. In the first days, we tried two defaults at checkout: 20% preselected, and no tip preselected. But the feedback told a different story:",
+          "In the first days after we launched, we tried two defaults at checkout: 20% preselected, and no tip preselected. But the feedback told a different story:",
         ],
         points: [
           ["Pressured.", "Creators thought we were pressuring their customers."],
@@ -427,7 +278,7 @@ const CARDS: Card[] = [
   {
     title: "Flexile",
     body: "Alongside Gumroad, I helped design Flexile, a product to pay contractors and manage equity.",
-    image: "/assets/resend-flexile.jpg",
+    image: "/assets/flexile/card-blue.jpg",
     openable: true,
     about: {
       name: "GitHub integration.",
@@ -566,7 +417,7 @@ const CARDS: Card[] = [
         quote:
           "“Previously I had to open every invoice and go to the pull request. Now I just click the button and approve invoices much faster.”",
         body: [
-          "Ershad, then Gumroad's CEO, at the 2026 annual meeting.",
+          "Gumroad's CEO, at the 2026 annual meeting.",
         ],
       },
       {
@@ -587,40 +438,6 @@ const CARDS: Card[] = [
           { stat: { big: "01", label: "Real data, early", note: "That's how I caught the labels." }, caption: "" },
           { stat: { big: "02", label: "Less is more", note: "A dot only where admins need to look." }, caption: "" },
           { stat: { big: "03", label: "Measure from day one", note: "Time per invoice and problems flagged." }, caption: "" },
-        ],
-      },
-    ],
-  },
-  {
-    title: "More from Gumroad",
-    body: "A quick mix of other things I worked on.",
-    image: "/assets/resend-gumroad-more.jpg",
-    openable: true,
-    about: {
-      name: "More from Gumroad.",
-      intro: "A quick mix of other things I worked on.",
-      kind: "Gumroad",
-      meta: [],
-    },
-    sections: [
-      {
-        tiles: [
-          {
-            name: "Design system",
-            note: "Synced Figma and Storybook with a designer and an engineer, then made it public.",
-            images: [],
-            full: true,
-            embed:
-              "https://www.figma.com/embed?embed_host=share&url=https://www.figma.com/community/file/1405573618937136138",
-          },
-          {
-            name: "Per-page analytics",
-            note: "Views for each page of a product, in the content editor. An exploration, it didn't ship.",
-            images: [],
-            full: true,
-            embed:
-              "https://embed.figma.com/design/mAfg1ZQrFsGx14FUNmirjP/Content-Editor-Per-Page-view-analytics?node-id=0-1&embed-host=share&page-selector=true&footer=false",
-          },
         ],
       },
     ],
@@ -1592,11 +1409,12 @@ export default function AmazonDeck() {
                       >
                         {current.figures?.every((f) => f.stat) && (
                           // Tiles sit in a row, square, centred on the slide rather than stretched to its height.
-                          <div className="grid w-full grid-cols-3 gap-6 self-center">
+                          // Each keeps a third of the row, so two tiles sit centred at the same size as three.
+                          <div className="flex w-full justify-center gap-6 self-center">
                             {current.figures.map((f) => (
                               <div
                                 key={f.stat!.label}
-                                className="flex aspect-square flex-col justify-between rounded-[32px] bg-bg p-8"
+                                className="flex aspect-square w-[calc((100%-3rem)/3)] flex-col justify-between rounded-[32px] bg-bg p-8"
                               >
                                 {/* The figure at the top and the words at the bottom, the note kept two lines tall, so everything lines up across tiles. */}
                                 <p className="text-2xl text-ink">{f.stat!.big}</p>
