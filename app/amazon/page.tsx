@@ -43,6 +43,8 @@ type Section = { heading?: string; body?: string; tiles: Tile[] };
 type Figure = {
   image?: string;
   tweet?: string;
+  // `embed` shows a live page, like a Figma file, filling the card.
+  embed?: string;
   table?: { head: string[]; rows: string[][] };
   caption: string;
   bleed?: boolean;
@@ -59,7 +61,8 @@ type Figure = {
   // picture fills the card and any space left over reads as more of the page.
   matte?: string;
   // A `stat` is a tile with a big figure and what it stands for, instead of a picture.
-  stat?: { big: string; label: string; note?: string };
+  // With `quote`, `big` is what someone said and the tile reads it as a quote, two to a row.
+  stat?: { big: string; label: string; note?: string; quote?: boolean };
 };
 // `label` is the part of the story it belongs to (situation, action, result); `quote` is the one line to remember.
 type Passage = {
@@ -67,7 +70,8 @@ type Passage = {
   heading: string;
   quote?: string;
   body?: string[];
-  points?: [string, string][];
+  // A third value of true puts the description on its own line under the lead.
+  points?: [string, string, boolean?][];
   // `link` opens the work itself in a new tab, like a Figma file to show live if asked.
   link?: { label: string; href: string };
 };
@@ -83,6 +87,8 @@ type Card = {
   story?: Block[];
   // The closing page is just its icon and a thank-you, centred, without the structure of a project page.
   closing?: boolean;
+  // A white thumbnail would vanish on the open page's white, so there it sits on the same grey as the chapter counter instead.
+  greyWhenOpen?: boolean;
 };
 
 const CARDS: Card[] = [
@@ -94,9 +100,9 @@ const CARDS: Card[] = [
     about: {
       name: "Tipping.",
       intro:
-        "It added 4.5% to GMV in the first days, but creators didn't like how hard it pushed their buyers. Here's what we changed, and what I learned.",
+        "It added 4.5% to GMV in the first days, but creators didn't like how hard it pushed their buyers. Here's what I changed, and what I learned.",
       kind: "Gumroad",
-      meta: ["Product Designer", "Designed end to end, working with the CEO"],
+      meta: ["Product Designer", "Designed end to end, working with the CEO", "Shipped August 2024, reworked January 2025"],
     },
     // Follows the talk: one slide per beat.
     story: [
@@ -214,7 +220,7 @@ const CARDS: Card[] = [
       {
         heading: "Results and feedback",
         body: [
-          "In the first days after we launched, we tried two defaults at checkout: 20% preselected, and no tip preselected. But the feedback told a different story:",
+          "In the first days after we launched, we tried two defaults at checkout. But the feedback told a different story:",
         ],
         points: [
           ["Pressured.", "Creators thought we were pressuring their customers."],
@@ -228,8 +234,8 @@ const CARDS: Card[] = [
             table: {
               head: ["Default", "GMV lift"],
               rows: [
-                ["20% preselected", "≈ +4.5%"],
-                ["Nothing preselected", "≈ +0.7%"],
+                ["20%", "≈ +4.5%"],
+                ["No tip", "≈ +0.7%"],
               ],
             },
             caption: "",
@@ -240,10 +246,9 @@ const CARDS: Card[] = [
         heading: "Fixing the experience",
         points: [
           ["I recommended dropping the default.", ""],
+          ["The tip moved next to the order summary.", "Choose a tip, see it in the total, in that order.", true],
           ["“No tip” instead of 0%.", ""],
           ["15, 20 and 25%.", "20% moves to the middle."],
-          ["The tip moved next to the order summary.", "Choose a tip, see it in the total, in that order."],
-          ["Tipping tickets dropped sharply.", ""],
         ],
       },
       {
@@ -264,6 +269,18 @@ const CARDS: Card[] = [
         ],
       },
       {
+        // Average tip by country once the default was gone, from the CEO's post on global tipping habits.
+        heading: "After the fix",
+        body: ["Tips got smaller, but buyers chose to give them."],
+      },
+      {
+        figures: [
+          { stat: { big: "2.4%", label: "Average tip in the US", note: "The highest of any country." }, caption: "" },
+          { stat: { big: "0.7%", label: "Average tip in India", note: "The lowest of any country." }, caption: "" },
+          { stat: { big: "Fewer", label: "Tipping tickets", note: "They dropped sharply after the fix." }, caption: "" },
+        ],
+      },
+      {
         heading: "Looking back",
         body: ["Raise a concern with a plan, not just an opinion."],
       },
@@ -272,7 +289,6 @@ const CARDS: Card[] = [
         figures: [
           { stat: { big: "01", label: "Guardrail metrics", note: "Conversion, refunds, support tickets." }, caption: "" },
           { stat: { big: "02", label: "A date to check them", note: "Days after launch, not months." }, caption: "" },
-          { stat: { big: "03", label: "A test for the presets", note: "0/10/20 vs 15/20/25." }, caption: "" },
         ],
       },
     ],
@@ -447,7 +463,8 @@ const CARDS: Card[] = [
   {
     title: "Gumroad design system",
     body: "Getting design and code to speak the same language.",
-    image: "/assets/gumroad-ds/card-pink.jpg",
+    image: "/assets/gumroad-ds/card-coin.jpg",
+    greyWhenOpen: true,
     openable: true,
     about: {
       name: "Design system.",
@@ -459,17 +476,20 @@ const CARDS: Card[] = [
     // designer/developer goals, each person's own area, then building in public. Mine is components, names and code.
     story: [
       {
+        // The cover of the design system file in Figma (Cover page, frame 16631:33191).
+        figures: [{ image: "/assets/gumroad-ds/ds-cover-pink.png", caption: "", bleed: true }],
+      },
+      {
         // Comment counts from the audit table in Notion (at least 133 across the pieces shown).
         heading: "The problem",
         body: [
-          "Figma and Storybook had drifted apart, so every handoff became a question.",
-          "And the code was about to go open source, so people outside the team would build with it, without our context.",
+          "Three gaps, and all of them cost us time.",
         ],
       },
       {
         // The three problems, as my portfolio write-up, Jason's post and Sahil's letter describe them.
         figures: [
-          { stat: { big: "2", label: "Sources of truth", note: "Developers guessed, and QA caught it." }, caption: "" },
+          { stat: { big: "2", label: "Sources of truth", note: "Developers couldn't tell which component a design used." }, caption: "" },
           { stat: { big: "½", label: "Half a language", note: "Every handoff needed a conversation." }, caption: "" },
           { stat: { big: "Drift", label: "Inconsistencies", note: "The same component looked different from screen to screen." }, caption: "" },
         ],
@@ -501,6 +521,10 @@ const CARDS: Card[] = [
         ],
       },
       {
+        heading: "From audit to code",
+        body: ["Every fix followed the same path: agree on it, update Figma, ship the code, and document it."],
+      },
+      {
         stack: true,
         figures: [
           {
@@ -517,38 +541,41 @@ const CARDS: Card[] = [
       },
       {
         // Figma Community "used by", December 2026. antiwork/gumroad open source since April 2025;
-        // CONTRIBUTING.md lists 31 shared UI components. External PRs built from my checkout specs: #2458, #2301.
+        // CONTRIBUTING.md lists 31 shared UI components contributors must use. 112 human contributors on
+        // GitHub (antiwork/gumroad, December 2026). 237K: views on the CEO's launch post, August 14, 2024. External PRs built from my checkout specs: #2458, #2301.
         heading: "Open to everyone",
-        link: { label: "Open in Figma", href: "https://www.figma.com/community/file/1405573618937136138" },
+        link: { label: "Open in Figma", href: "https://www.figma.com/design/WroHGgtYiePJNSh20J0G65/Gumroad-Design-System--Community-Beta-?node-id=16631-33088&t=7olOSJVybppJjym4-1" },
         body: ["In August 2024, we published it on the Figma Community, for anyone to use."],
       },
       {
-        // The CEO's announcement, August 14, 2024: 237K views, 949 bookmarks.
-        figures: [{ tweet: "https://twitter.com/shl/status/1823746825783763439", caption: "" }],
-      },
-      {
-        heading: "What designers said",
-      },
-      {
-        // Patrick Stewart, launch day, August 14, 2024. Tushti Sachdeva, September 16, 2024: 38.4K views.
+        // The published file, live. The CEO announced it on X on August 14, 2024 (shl/status/1823746825783763439).
         figures: [
-          { tweet: "https://twitter.com/patdoatrick/status/1823753730585411818", caption: "" },
-          { tweet: "https://twitter.com/tushtisachdeva/status/1835678886891278377", caption: "" },
+          {
+            embed: "https://embed.figma.com/design/WroHGgtYiePJNSh20J0G65/Gumroad-Design-System--Community-Beta-?node-id=16631-33088&embed-host=share&page-selector=true&footer=false",
+            caption: "",
+          },
         ],
       },
       {
         heading: "Impact",
+        body: ["People outside Gumroad didn't just look at it. They built with it."],
       },
       {
         figures: [
           { stat: { big: "3.6k", label: "Designers using it", note: "On the Figma Community." }, caption: "" },
-          { stat: { big: "31", label: "Shared components", note: "Contributors must use them, not rebuild them." }, caption: "" },
-          { stat: { big: "Figma → PR", label: "My checkout specs", note: "Built by external contributors." }, caption: "" },
+          { stat: { big: "112", label: "Contributors", note: "Contributors to the open-source code, where the components live." }, caption: "" },
         ],
       },
       {
         heading: "Looking back",
-        body: ["We set out to save development time, but never measured it. Next time, I'd track QA time on UI pull requests from the start."],
+        body: ["The hard part wasn't building the components. It was agreeing on them."],
+      },
+      {
+        figures: [
+          { stat: { big: "01", label: "Names before pixels", note: "A name both sides understand saves a meeting." }, caption: "" },
+          { stat: { big: "02", label: "Keep Figma and code linked", note: "So they can't drift apart again." }, caption: "" },
+          { stat: { big: "03", label: "Document the use", note: "So anyone joining knows when to use each component." }, caption: "" },
+        ],
       },
     ],
   },
@@ -1424,13 +1451,13 @@ export default function AmazonDeck() {
                         <div
                           ref={iconRef}
                           style={{ opacity: landed ? 1 : 0 }}
-                          className="h-20 w-20 overflow-hidden rounded-[22%]"
+                          className={`h-20 w-20 overflow-hidden rounded-[22%] ${CARDS[active].greyWhenOpen ? "bg-surface" : ""}`}
                         >
                           {/* eslint-disable-next-line @next/next/no-img-element */}
                           <img
                             src={CARDS[active].image}
                             alt=""
-                            className="h-full w-full object-cover"
+                            className={`h-full w-full object-cover ${CARDS[active].greyWhenOpen ? "mix-blend-multiply" : ""}`}
                             draggable={false}
                           />
                         </div>
@@ -1496,11 +1523,13 @@ export default function AmazonDeck() {
                         ))}
                         {current.passage.points && (
                           <ul className="flex list-disc flex-col gap-2 pl-5 text-base leading-relaxed text-body">
-                            {current.passage.points.map(([lead, text]) => (
+                            {current.passage.points.map(([lead, text, below]) => (
                               <li key={lead}>
                                 {text ? (
                                   <>
-                                    <span className="font-semibold text-ink">{lead}</span> {text}
+                                    <span className="font-semibold text-ink">{lead}</span>
+                                    {below ? <br /> : " "}
+                                    {text}
                                   </>
                                 ) : (
                                   lead
@@ -1534,15 +1563,15 @@ export default function AmazonDeck() {
                       >
                         {current.figures?.every((f) => f.stat) && (
                           // Tiles sit in a row, square, centred on the slide rather than stretched to its height.
-                          // Each keeps a third of the row, so two tiles sit centred at the same size as three.
-                          <div className="flex w-full justify-center gap-6 self-center">
+                          // Each keeps a third of the row, so two tiles keep the size of three and sit on the right.
+                          <div className="flex w-full justify-end gap-6 self-center">
                             {current.figures.map((f) => (
                               <div
                                 key={f.stat!.label}
-                                className="flex aspect-square w-[calc((100%-3rem)/3)] flex-col justify-between rounded-[32px] bg-bg p-8"
+                                className={`flex flex-col justify-between rounded-[32px] bg-bg p-8 ${f.stat!.quote ? "w-[calc((100%-1.5rem)/2)] max-w-[22rem] gap-10" : "aspect-square w-[calc((100%-3rem)/3)]"}`}
                               >
                                 {/* The figure at the top and the words at the bottom, the note kept two lines tall, so everything lines up across tiles. */}
-                                <p className="text-2xl text-ink">{f.stat!.big}</p>
+                                <p className={f.stat!.quote ? "text-lg leading-snug text-ink [text-wrap:pretty]" : "text-2xl text-ink"}>{f.stat!.big}</p>
                                 <div className="flex flex-col gap-1">
                                   <p className="text-base text-ink">{f.stat!.label}</p>
                                   <p className="min-h-[2.5rem] text-sm text-faint">{f.stat!.note}</p>
@@ -1571,7 +1600,7 @@ export default function AmazonDeck() {
                                 >
                                   <div
                                     style={f.matte ? { background: f.matte } : undefined}
-                                    className={`flex min-h-0 items-center justify-center ${f.tweet ? "overflow-y-auto" : "overflow-hidden"} ${f.cover ? "flex-1" : f.bleed ? "" : f.plain ? "flex-1" : f.matte ? "flex-1 rounded-[32px]" : lone && f.table ? "self-center rounded-[32px] bg-bg px-12 py-10" : `flex-1 rounded-[32px] bg-bg ${current.figures!.length > 2 ? "p-6" : "p-10"}`} ${f.chosen && !f.bleed && !f.plain ? "ring-2 ring-emerald-500" : ""}`}
+                                    className={`flex min-h-0 items-center justify-center ${f.tweet ? "overflow-y-auto" : "overflow-hidden"} ${f.embed ? "h-full flex-1 rounded-[32px] bg-bg" : f.cover ? "flex-1" : f.bleed ? "" : f.plain ? "flex-1" : f.matte ? "flex-1 rounded-[32px]" : lone && f.table ? "self-center rounded-[32px] bg-bg px-16 py-14" : `flex-1 rounded-[32px] bg-bg ${current.figures!.length > 2 ? "p-6" : "p-10"}`} ${f.chosen && !f.bleed && !f.plain ? "ring-2 ring-emerald-500" : ""}`}
                                   >
                                     {f.table ? (
                                       <table
@@ -1582,7 +1611,7 @@ export default function AmazonDeck() {
                                             {f.table.head.map((h) => (
                                               <th
                                                 key={h}
-                                                className={`pb-3 font-semibold text-ink ${lone ? "pr-12 last:pr-0" : "pr-4"}`}
+                                                className={`font-semibold text-ink ${lone ? "pb-4 pr-24 last:pr-0" : "pb-3 pr-4"}`}
                                               >
                                                 {h}
                                               </th>
@@ -1595,7 +1624,7 @@ export default function AmazonDeck() {
                                               {row.map((cell, ci) => (
                                                 <td
                                                   key={ci}
-                                                  className={`py-3 ${lone ? "pr-12 last:pr-0" : "pr-4"} ${ci === 0 ? "text-body" : "text-ink"}`}
+                                                  className={`${lone ? "py-4 pr-24 last:pr-0" : "py-3 pr-4"} ${ci === 0 ? "text-body" : "text-ink"}`}
                                                 >
                                                   {cell}
                                                 </td>
@@ -1604,6 +1633,8 @@ export default function AmazonDeck() {
                                           ))}
                                         </tbody>
                                       </table>
+                                    ) : f.embed ? (
+                                      <iframe src={f.embed} title="Figma file" allowFullScreen className="h-full w-full" />
                                     ) : f.tweet ? (
                                       <div className="max-h-full w-full">
                                         <TweetEmbed url={f.tweet} />
