@@ -497,7 +497,7 @@ const CARDS: Card[] = [
       {
         // One goal for each problem on the slide before, in the same order.
         heading: "Goal",
-        body: ["A better experience for designers and developers."],
+        body: ["Done meant all 26 pieces matching in Figma and code, documented, and ready to publish."],
         points: [
           ["One source of truth.", "Figma and code say the same thing.", true],
           ["One language.", "Names designers and developers both understand.", true],
