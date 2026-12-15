@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
-// Local only for now: /amazon answers 404 in production builds until it's ready.
-const HIDDEN = process.env.NODE_ENV === "production";
+// Live in production: shared by link for the Amazon interview, and kept out of search by robots below.
+const HIDDEN = false;
 
 export const metadata: Metadata = {
   title: "Laura García Diéguez — Amazon",
