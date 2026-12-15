@@ -27,15 +27,27 @@ export const projects: Project[] = [
     sections: [
       {
         type: "text",
+        heading: "The context",
+        content:
+          '<p>Gumroad’s code is open source. Contributors from all over the world pick up an issue and get a bounty when their pull request is merged, and they’re paid through Flexile. More than 100 contributors, 100 to 170 merged pull requests a month, and around $150–200K in bounties paid so far.</p>',
+      },
+      {
+        type: "text",
         heading: "The problem",
         content:
-          'The invoicing flow relied on GitHub data that wasn’t available in Flexile. Admins had to check PRs manually, while contributors had to look up things like status and bounty before creating an invoice.',
+          'Flexile knew nothing about GitHub. A pull request was just a line of text on an invoice, so admins opened every one to check it before paying. Contributors, in turn, had to look up things like the status and the bounty before writing their invoice.',
+      },
+      {
+        type: "text",
+        heading: "The goal",
+        content:
+          'Cut the manual checks, without paying the wrong person or paying twice. For every pull request on an invoice, Flexile had to know three things: that the contributor wrote it and it’s merged, that the amount matches the bounty on GitHub, and that it hasn’t been paid on another invoice.',
       },
       {
         type: "text",
         heading: "What I did",
         content:
-          '<p class="mb-5">I first built a prototype in v0 to figure out the flow, then designed the UI in Figma. Once a company and a contractor connected their GitHub accounts, Flexile could check PR ownership and status, get the payment amount from GitHub labels, and detect if the PR had already been paid.</p><p class="mb-5">Some edge cases only became obvious once we started implementing it. For example, a PR could have more than one contributor and the bounty could be split between them.</p><p class="mb-5">Initially, every PR had a “verified” or “unverified” label. But in practice, it was too much. The labels added a lot of noise, took up space we needed for other information, and made admins scan the labels on every PR. I changed this to a small orange dot that only appeared when something needed to be reviewed.</p><p>The verification state was moved into a hover card with the rest of the PR information. I also added a short delay so the card wouldn’t keep popping up while someone moved their cursor across the invoice.</p>',
+          '<p class="mb-5">I first built a prototype in v0 to figure out the flow, then designed the UI in Figma. Once a company and a contractor connect their GitHub accounts, Flexile does these checks on its own. A contributor pastes a pull request link, and the line turns into the repo, the title and the bounty. Contributors don’t have to go looking for the setting: the moment they paste a pull request, the invoice asks them to connect GitHub.</p><p class="mb-5">Some edge cases only became obvious once we started implementing it. For example, a pull request could have more than one contributor, and the bounty could be split between them.</p><p class="mb-5">At first, every pull request had a “Verified” or “Unverified” label. But on real invoices, almost every label said “Verified”, so the problems got lost. The labels added noise, took up space we needed for other information, and made admins scan every line. I changed this to a small orange dot that only appears when something needs a look.</p><p>Everything else about the pull request moved into a hover card, in four states. It warns, but never blocks: the admin decides. I also added a short delay, so the card doesn’t keep popping up while someone moves their cursor across the invoice.</p>',
       },
       {
         type: "video",
@@ -47,7 +59,7 @@ export const projects: Project[] = [
         type: "text",
         heading: "Outcome",
         content:
-          'What mattered most for admins was quickly finding the PRs that needed attention. This kept the invoice UI much calmer, while leaving the extra information there when someone actually needed it. After launch, both admins and contributors responded positively to the clearer workflow.<br /><br />Here\'s the <a href="https://www.figma.com/design/3hnLTTti7oMlsj8VmQmWEL/Github-integration?node-id=1-63&t=328iNJD1Li018zjv-1" target="_blank" rel="noopener noreferrer" class="underline decoration-accent text-accent underline-offset-[3px] [text-decoration-thickness:0.08em] hover:text-accent-hover hover:decoration-accent-hover transition-colors duration-150">Figma file</a> if you\'re curious.',
+          '<p class="mb-5">Admins used to open every pull request before paying. Now they only look at the few that need it. As Gumroad’s CEO put it at the 2026 annual meeting: “Previously I had to open every invoice and go to the pull request. Now I just click the button and approve invoices much faster.”</p><p class="mb-5">Looking back, two things I’d keep: testing with real data early, which is how I caught the labels, and showing less, with a dot only where admins need to look. One thing I’d add: measuring from day one, like the time per invoice and the problems flagged.</p><p>Here\'s the <a href="https://www.figma.com/design/3hnLTTti7oMlsj8VmQmWEL/Github-integration?node-id=1-63&t=328iNJD1Li018zjv-1" target="_blank" rel="noopener noreferrer" class="underline decoration-accent text-accent underline-offset-[3px] [text-decoration-thickness:0.08em] hover:text-accent-hover hover:decoration-accent-hover transition-colors duration-150">Figma file</a> if you\'re curious.</p>',
       },
     ],
   },
