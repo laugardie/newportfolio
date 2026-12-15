@@ -269,15 +269,14 @@ const CARDS: Card[] = [
         ],
       },
       {
-        // Average tip by country once the default was gone, from the CEO's post on global tipping habits.
+        // The per-country averages (US 2.4%, India 0.7%) are left out: the CEO posted them on Jan 2, 2025,
+        // before the default was dropped, so they describe the 20% default, not the fix.
         heading: "After the fix",
         body: ["Tips got smaller, but buyers chose to give them."],
       },
       {
         figures: [
-          { stat: { big: "2.4%", label: "Average tip in the US", note: "The highest of any country." }, caption: "" },
-          { stat: { big: "0.7%", label: "Average tip in India", note: "The lowest of any country." }, caption: "" },
-          { stat: { big: "Fewer", label: "Tipping tickets", note: "They dropped sharply after the fix." }, caption: "" },
+          { stat: { big: "≈ 0", label: "Tipping tickets", note: "They almost disappeared after the fix." }, caption: "" },
         ],
       },
       {
@@ -325,7 +324,8 @@ const CARDS: Card[] = [
         // From Gumroad's 2026 annual meeting (27:09), a spoken estimate, so it's a range.
         figures: [
           { stat: { big: "100+", label: "Contributors", note: "From all over the world." }, caption: "" },
-          { stat: { big: "$150–200K", label: "In bounties", note: "Paid through Flexile." }, caption: "" },
+          // "At least 150k… 150, 200k", said from memory at the 2026 annual meeting: the total so far, not a monthly figure.
+          { stat: { big: "$150–200K", label: "In bounties so far", note: "Paid through Flexile since the program began." }, caption: "" },
           { stat: { big: "100–170", label: "Pull requests a month", note: "Merged in the Gumroad repo." }, caption: "" },
         ],
       },
@@ -495,11 +495,13 @@ const CARDS: Card[] = [
         ],
       },
       {
+        // One goal for each problem on the slide before, in the same order.
         heading: "Goal",
+        body: ["A better experience for designers and developers."],
         points: [
-          ["A better designer and developer experience.", ""],
-          ["Components nobody has to rebuild.", "Flexible enough for real screens."],
-          ["One language.", "Names that make sense to designers and developers alike."],
+          ["One source of truth.", "Figma and code say the same thing.", true],
+          ["One language.", "Names designers and developers both understand.", true],
+          ["Consistency.", "Each component looks and works the same across the product.", true],
         ],
       },
       {
@@ -1563,8 +1565,8 @@ export default function AmazonDeck() {
                       >
                         {current.figures?.every((f) => f.stat) && (
                           // Tiles sit in a row, square, centred on the slide rather than stretched to its height.
-                          // Each keeps a third of the row, so two tiles keep the size of three and sit on the right.
-                          <div className="flex w-full justify-end gap-6 self-center">
+                          // Each keeps a third of the row, so two tiles keep the size of three and sit on the right; a lone tile sits centred.
+                          <div className={`flex w-full gap-6 self-center ${current.figures.length === 1 ? "justify-center" : "justify-end"}`}>
                             {current.figures.map((f) => (
                               <div
                                 key={f.stat!.label}
