@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
-// Live in production: shared by link for the Amazon interview, and kept out of search by robots below.
-const HIDDEN = false;
+// Hidden in production: /amazon answers 404 on the live site, but still works locally with `npm run dev`.
+const HIDDEN = process.env.NODE_ENV === "production";
 
 export const metadata: Metadata = {
   title: "Laura García Diéguez — Amazon",
