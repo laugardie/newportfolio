@@ -68,6 +68,7 @@ const SIDE_PROJECTS = [
     company: "Free icon pack",
     year: "2027",
     url: "/jelly-icons",
+    newTab: true,
   },
   {
     name: "Tatai",
@@ -214,15 +215,17 @@ type ListItem = {
   company: string;
   year: string;
   url?: string;
+  newTab?: boolean;
 };
 
 function ListRow({ item }: { item: ListItem }) {
   const Tag = item.url ? motion.a : motion.div;
-  const isExternal = item.url && !item.url.startsWith("/");
+  const opensNewTab =
+    item.newTab || (item.url && !item.url.startsWith("/"));
   const linkProps = item.url
     ? {
         href: item.url,
-        ...(isExternal ? { target: "_blank", rel: "noopener noreferrer" } : {}),
+        ...(opensNewTab ? { target: "_blank", rel: "noopener noreferrer" } : {}),
       }
     : {};
   return (
