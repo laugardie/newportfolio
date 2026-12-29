@@ -59,20 +59,14 @@ const EXPERIENCE: ExperienceEntry[] = [
 
 const SIDE_PROJECTS = [
   {
-    name: "Fertility app",
+    name: "Freia",
     company: "Designing and building",
-    year: "now",
-  },
-  {
-    name: "Everground",
-    company: "Designing and building",
-    year: "now",
-    url: "https://everground.app/",
+    year: "2026 – now",
   },
   {
     name: "Jelly 3D icons",
     company: "Free icon pack",
-    year: "2026",
+    year: "2027",
     url: "/jelly-icons",
   },
   {

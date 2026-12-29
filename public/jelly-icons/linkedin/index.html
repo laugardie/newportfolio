@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><title>LinkedIn jelly 3D</title>
 <meta name="claude:search" content="LinkedIn, a 3D jelly icon. Turn it, press it and stretch it; play or pause its animation, or see it still from three angles.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#17181d);--ink:light-dark(#1f2a30,#eef4f6);--soft:light-dark(#e2e6e4,#2a2e36);--on:light-dark(#fff,#454c58);--dim:light-dark(#56636a,#a9b4ba)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -19,6 +19,8 @@ canvas{touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none;-
 .seg button[aria-pressed=true]{background:var(--on);font-weight:600}
 #pp{width:52px;height:52px;border:0;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;cursor:pointer;padding:0}#pp svg{width:24px;height:24px;fill:currentColor}#pp:disabled{opacity:.3;cursor:default}button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 #info{margin:0;padding:4px 16px 20px;color:var(--dim);font-size:15px;text-align:center;font-variant-numeric:tabular-nums}
+:root,:root[data-theme]{color-scheme:light;--bg:#f3f3f3;--ink:#1f1f1f;--dim:#6f6f6f}body{font:400 16px/1.5 'DM Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased}canvas:focus-visible{outline-width:1px;border-radius:0}
+#bar{gap:4px 28px;align-items:center;padding:8px 24px}.seg{background:none;border-radius:0;padding:0}.seg button{padding:0 9px;border-radius:0;color:var(--dim);text-underline-offset:6px;transition:color .15s}.seg button:hover{color:var(--ink)}.seg button[aria-pressed=true]{background:none;font-weight:400;color:var(--ink);text-decoration:underline;text-decoration-thickness:1px}#pp{width:48px;height:48px}#pp svg{width:20px;height:20px}button:focus-visible{outline-width:1px}#info{font-size:12px;padding:8px 24px 24px}
 </style></head><body>
 <div id="stage"><canvas id="c" tabindex="0" role="button" aria-label="LinkedIn, 3D jelly icon. Space plays the animation, arrow keys turn it."></canvas><img id="fija" alt="LinkedIn jelly icon, still picture" hidden></div>
 <div id="bar"><div class="seg" id="views"></div><button id="pp" aria-label="Play animation" title="Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path/></svg></button><div class="seg" id="mode"><button id="m-on" aria-pressed="true">Animated</button><button id="m-off" aria-pressed="false">Still</button></div></div>
