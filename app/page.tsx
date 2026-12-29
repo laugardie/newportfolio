@@ -59,16 +59,16 @@ const EXPERIENCE: ExperienceEntry[] = [
 
 const SIDE_PROJECTS = [
   {
-    name: "Freia",
-    company: "Designing and building",
-    year: "2026 – now",
-  },
-  {
     name: "Jelly 3D icons",
     company: "Free icon pack",
     year: "2027",
     url: "/jelly-icons",
     newTab: true,
+  },
+  {
+    name: "Freia",
+    company: "Designing and building",
+    year: "2026 – now",
   },
   {
     name: "Tatai",
