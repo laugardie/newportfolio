@@ -3,10 +3,14 @@ const nextConfig = {
   images: {
     unoptimized: true,
   },
-  // The icon pack is a static page: public/jelly-icons/index.html
-  async rewrites() {
+  // The icon pack lives on Cloudflare Pages
+  async redirects() {
     return [
-      { source: "/jelly-icons", destination: "/jelly-icons/index.html" },
+      {
+        source: "/jelly-icons",
+        destination: "https://jelly-icons.laugardie.com",
+        permanent: false,
+      },
     ];
   },
 };

@@ -62,8 +62,7 @@ const SIDE_PROJECTS = [
     name: "Jelly 3D icons",
     company: "Free icon pack",
     year: "2027",
-    url: "/jelly-icons",
-    newTab: true,
+    url: "https://jelly-icons.laugardie.com",
   },
   {
     name: "Freia",
@@ -215,13 +214,11 @@ type ListItem = {
   company: string;
   year: string;
   url?: string;
-  newTab?: boolean;
 };
 
 function ListRow({ item }: { item: ListItem }) {
   const Tag = item.url ? motion.a : motion.div;
-  const opensNewTab =
-    item.newTab || (item.url && !item.url.startsWith("/"));
+  const opensNewTab = item.url && !item.url.startsWith("/");
   const linkProps = item.url
     ? {
         href: item.url,
