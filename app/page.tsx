@@ -78,7 +78,7 @@ const SIDE_PROJECTS = [
   },
   {
     name: "Habits",
-    company: "tryhabits.app",
+    company: "Menu bar habit tracker for Mac",
     year: "2026",
     url: "https://tryhabits.app",
   },
