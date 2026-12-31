@@ -57,17 +57,17 @@ const EXPERIENCE: ExperienceEntry[] = [
   },
 ];
 
-const SMALL_BETS = [
+const SIDE_PROJECTS = [
   {
-    name: "Fertility app",
-    company: "Designing and building",
-    year: "now",
+    name: "Jelly 3D icons",
+    company: "Free icon pack",
+    year: "2027",
+    url: "https://jelly-icons.laugardie.com",
   },
   {
-    name: "Everground",
+    name: "Freia",
     company: "Designing and building",
-    year: "now",
-    url: "https://everground.app/",
+    year: "2026 – now",
   },
   {
     name: "Tatai",
@@ -218,11 +218,11 @@ type ListItem = {
 
 function ListRow({ item }: { item: ListItem }) {
   const Tag = item.url ? motion.a : motion.div;
-  const isExternal = item.url && !item.url.startsWith("/");
+  const opensNewTab = item.url && !item.url.startsWith("/");
   const linkProps = item.url
     ? {
         href: item.url,
-        ...(isExternal ? { target: "_blank", rel: "noopener noreferrer" } : {}),
+        ...(opensNewTab ? { target: "_blank", rel: "noopener noreferrer" } : {}),
       }
     : {};
   return (
@@ -360,8 +360,18 @@ export default function Home() {
           </p>
         </motion.section>
 
-        {/* ── 3. Experience ────────────────────────────────────── */}
+        {/* ── 3. Side projects ───────────────────────────────────── */}
         <motion.section {...fadeUp(0.12)} className="mb-24">
+          <SectionHeading>Side projects</SectionHeading>
+          <div>
+            {SIDE_PROJECTS.map((item) => (
+              <ListRow key={item.name} item={item} />
+            ))}
+          </div>
+        </motion.section>
+
+        {/* ── 4. Experience ────────────────────────────────────── */}
+        <motion.section {...fadeUp(0.18)} className="mb-24">
           <SectionHeading>Places I&apos;ve worked</SectionHeading>
           <div>
             {EXPERIENCE.map((exp, i) => (
@@ -425,22 +435,12 @@ export default function Home() {
           </div>
         </motion.section>
 
-        {/* ── 4. Work ──────────────────────────────────────────── */}
-        <motion.section {...fadeUp(0.18)} id="work" className="mb-24">
+        {/* ── 5. Work ──────────────────────────────────────────── */}
+        <motion.section {...fadeUp(0.22)} id="work" className="mb-24">
           <SectionHeading>Case studies</SectionHeading>
           <div>
             {projects.map((project) => (
               <WorkRow key={project.slug} project={project} />
-            ))}
-          </div>
-        </motion.section>
-
-        {/* ── 5. Small bets ────────────────────────────────────── */}
-        <motion.section {...fadeUp(0.22)} className="mb-24">
-          <SectionHeading>Small bets</SectionHeading>
-          <div>
-            {SMALL_BETS.map((item) => (
-              <ListRow key={item.name} item={item} />
             ))}
           </div>
         </motion.section>
