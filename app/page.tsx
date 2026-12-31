@@ -360,9 +360,9 @@ export default function Home() {
           </p>
         </motion.section>
 
-        {/* ── 3. Side projects ───────────────────────────────────── */}
+        {/* ── 3. Projects ───────────────────────────────────── */}
         <motion.section {...fadeUp(0.12)} className="mb-24">
-          <SectionHeading>Side projects</SectionHeading>
+          <SectionHeading>Projects</SectionHeading>
           <div>
             {SIDE_PROJECTS.map((item) => (
               <ListRow key={item.name} item={item} />
