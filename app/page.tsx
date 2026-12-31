@@ -68,6 +68,7 @@ const SIDE_PROJECTS = [
     name: "Freia",
     company: "Designing and building",
     year: "2026 – now",
+    url: "https://getfreia.app",
   },
   {
     name: "Tatai",
